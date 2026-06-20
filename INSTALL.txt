@@ -1,0 +1,56 @@
+ERP International — Laravel (module RH complet)
+================================================
+
+1) Prérequis
+   - PHP 8.2+ : pdo_mysql ou pdo_sqlite, mbstring, openssl, tokenizer, xml, ctype, json, bcmath
+   - Composer (composer install)
+   - MySQL (recommandé) ou SQLite pour le développement
+
+2) Base de données — MySQL (recommandé)
+   - Créer une base vide, ex. hr_erp
+   - Dans .env :
+       DB_CONNECTION=mysql
+       DB_HOST=127.0.0.1
+       DB_PORT=3306
+       DB_DATABASE=hr_erp
+       DB_USERNAME=root
+       DB_PASSWORD=
+   - Puis : php artisan migrate --seed
+
+   SQLite (dev) :
+   - DB_CONNECTION=sqlite (sans DB_DATABASE, ou DB_DATABASE=database/erp.db)
+   - Si l’ancien fichier database/erp.db contenait des tables hors migrations, supprimez-le et relancez migrate.
+
+3) Compte administrateur (seed)
+   - Email : admin@example.com
+   - Mot de passe : password
+   - Rôles en base : admin, hr_manager, employee (table roles)
+
+4) Stockage fichiers
+   - php artisan storage:link
+   - Documents employés : storage/app/public/employee_documents (servi via public/storage)
+
+5) Lancer le site (Laragon)
+   - Document Apache : dossier public/
+   - URL : http://127.0.0.1/PROJET/public/ (adapter le chemin)
+
+6) Module RH étendu (grande entreprise)
+   - Multi-sites (branches), fiches de poste, manager hiérarchique
+   - Annonces internes
+   - Formations (catalogue + inscriptions / statuts)
+   - Parc matériel (affectation / retour)
+   - Journal d’activité (audit)
+
+7) API REST (Sanctum)
+   - Préfixe : /api/v1
+   - Exemples :
+       POST /api/v1/auth/login        { "email", "password" }  → token Bearer
+       GET  /api/v1/auth/me          Header: Authorization: Bearer {token}
+       GET  /api/v1/employees
+       POST /api/v1/attendance/check-in
+   - Opérations sensibles (CRUD employés, départements, paie, approbation congés) : rôles admin ou hr_manager.
+
+8) Commandes utiles
+   - php artisan route:list
+   - php artisan migrate:fresh --seed   (efface toutes les tables — à n’utiliser qu’en dev)
+   - php artisan optimize:clear

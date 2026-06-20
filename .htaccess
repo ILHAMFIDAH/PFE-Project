@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Doit correspondre au dossier dans l’URL (http://localhost/PROJET/)
+    RewriteBase /ilham/
+
+    # Page d’accueil du dossier : cible directe (évite un 404 Apache sur URI vide)
+    RewriteRule ^$ public/index.php [L]
+
+    # Déjà sous public/ : ne pas retraiter
+    RewriteRule ^public/ - [L]
+
+    # Tout le reste
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+Options -Indexes
